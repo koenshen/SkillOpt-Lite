@@ -236,6 +236,9 @@ def main():
         if not cap.isascii() or not cap.isdecimal() or int(cap) < 1:
             parser.error("optimizer token cap must be a positive integer")
         env["OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX"] = cap
+    provider_options = {"baseURL": base_url}
+    if base_url.rstrip("/") == "http://39.108.87.179:18080/token/v1":
+        provider_options["headers"] = {"Host": "console.cfff.fudan.edu.cn"}
     config = {
         "enabled_providers": [provider_id],
         "model": selected,
@@ -243,7 +246,7 @@ def main():
         "provider": {provider_id: {
             "npm": "@ai-sdk/openai-compatible",
             "env": ["OPTIMIZER_OPENAI_COMPATIBLE_API_KEY"],
-            "options": {"baseURL": base_url},
+            "options": provider_options,
             "models": {model: {"name": model, "tool_call": True,
                                "interleaved": {"field": "reasoning_content"}}},
         }},

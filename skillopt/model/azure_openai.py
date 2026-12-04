@@ -293,10 +293,14 @@ def _make_client(role: str) -> AzureOpenAI | OpenAI:
         )
     auth_mode = cfg["auth_mode"]
     if auth_mode in {"openai_compatible", "compat", "openai"}:
+        base_url = cfg["endpoint"].rstrip("/")
+        headers = {"User-Agent": "SkillOpt"}
+        if base_url == "http://39.108.87.179:18080/token/v1":
+            headers["Host"] = "console.cfff.fudan.edu.cn"
         return OpenAI(
-            base_url=cfg["endpoint"].rstrip("/"),
+            base_url=base_url,
             api_key=cfg["api_key"] or "dummy",
-            default_headers={"User-Agent": "SkillOpt"},
+            default_headers=headers,
         )
     if auth_mode in {"api_key", "key"}:
         if not cfg["api_key"]:
